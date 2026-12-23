@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Island survivors</title>
+<meta name="claude:search" content="A browser survival game seen from an isometric angle, in low-poly 3D. The player guides three randomly generated castaways on an island through days and nights, setting work priorities and giving direct orders so they gather food, water and wood and keep the fire lit. A colony simulation in the style of RimWorld, first prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="map" aria-label="The island. Drag to move, scroll or pinch to zoom."></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="top">
+  <div id="when"><b id="day">Day 1</b><span id="clock">06:00</span><i id="sun"><i></i></i></div>
+  <div id="stock"></div>
+  <div id="speed" role="group" aria-label="Game speed">
+    <button data-speed="0" aria-label="Pause">❚❚</button><button data-speed="1">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button>
+  </div>
+  <div id="menus"><button id="bWork" aria-expanded="false">Work</button><button id="bLog" aria-expanded="false">Log</button></div>
+</header>
+
+<section id="work" class="panel" hidden>
+  <h2>Who does what</h2>
+  <p>Tap a box to change it. High comes first. At the same level, people do what the camp is shortest of.</p>
+  <div id="grid"></div>
+</section>
+<section id="log" class="panel" hidden><h2>What happened</h2><ol id="lines"></ol></section>
+
+<div id="news" aria-live="polite"></div>
+<div id="tip" hidden></div>
+
+<footer id="foot"><section id="who" hidden></section><div id="crew"></div></footer>
+
+<div id="cover"><div id="card"><h1>Island survivors</h1><p id="wait">Loading the island…</p></div></div>
+<script>
+{
+  const w = document.getElementById('wait');
+  window.gameFailed = t => { if (w.isConnected) w.textContent = t; };
+  setTimeout(() => gameFailed('Still loading the 3D library. If this stays here, check your connection and reload.'), 15000);
+}
+</script>
+<script type="module" src="src/main.js" onerror="gameFailed('The 3D library could not be loaded. Check your connection and reload.')"></script>
+</body>
+</html>
